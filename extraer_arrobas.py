@@ -83,24 +83,10 @@ def open_group_info(page) -> None:
 
     last_error: Exception | None = None
     for _ in range(5):
-        # Esperar a que exista UNA conversación abierta y su cabecera sea
-        # visible. Si WhatsApp Web aún está recargando, esto aguanta.
-        try:
-            page.wait_for_selector(
-                '[data-testid="conversation-header"], '
-                '[data-testid="conversation-panel-wrapper"] header, '
-                '#main header',
-                state="visible",
-                timeout=15_000,
-            )
-        except (PlaywrightTimeoutError, AttributeError) as error:
-            last_error = error
-            force_close_right_panel(page)
-            page.wait_for_timeout(400)
-            continue
-
         try:
             header = conversation_header(page)
+            if header.count() == 0 or not header.is_visible():
+                raise PlaywrightTimeoutError("cabecera no visible")
             header.click(timeout=3_000)
             page.wait_for_timeout(600)
         except (PlaywrightTimeoutError, AttributeError) as error:
@@ -109,8 +95,6 @@ def open_group_info(page) -> None:
             page.wait_for_timeout(400)
             continue
 
-        # Si lo que se abrió es un perfil de contacto (arrastrado de una
-        # sesión anterior) en vez del grupo, se cierra y se reintenta.
         if not is_showing_contact_profile(page):
             return
         force_close_right_panel(page)
@@ -133,39 +117,35 @@ FULL_LIST_PATTERN = re.compile(r"ver\s+(todos|los\s+\d+)|see\s+all|view\s+all", 
 
 
 def expand_full_member_list(page) -> None:
-    """Abre la lista completa de miembros si el grupo es grande, pulsando el
-    enlace tipo 'Ver todos (34 más)' / 'See all'.
-
-    Se pulsa el elemento visible con el texto más corto (el propio enlace,
-    no su contenedor) y todo se busca dentro del panel drawer-right para no
-    hacer click en otra parte de la página."""
-    drawer_scope = page.locator('[data-testid="drawer-right"]')
+    """Si el grupo es grande, WhatsApp recorta la lista con un enlace tipo
+    'Ver todos (128)' / 'See all'. Hay que hacer click ahí o la extracción
+    queda incompleta desde el inicio."""
     for _ in range(5):
-        best = None
-        best_len = None
-        sources = [
-            drawer_scope.locator(
-                '[data-testid="cell-frame-container"], [role="listitem"]'
-            ).filter(has_text=FULL_LIST_PATTERN),
-            drawer_scope.get_by_text(FULL_LIST_PATTERN),
-        ]
-        for source in sources:
-            for i in range(source.count()):
+        clicked = False
+        candidates = page.get_by_role("button", name=FULL_LIST_PATTERN)
+        for i in range(candidates.count()):
+            try:
+                el = candidates.nth(i)
+                if el.is_visible():
+                    el.click(timeout=1_500)
+                    page.wait_for_timeout(700)
+                    clicked = True
+                    break
+            except PlaywrightTimeoutError:
+                continue
+        if not clicked:
+            candidates = page.get_by_text(FULL_LIST_PATTERN)
+            for i in range(candidates.count()):
                 try:
-                    el = source.nth(i)
-                    if not el.is_visible():
-                        continue
-                    text = el.inner_text(timeout=800)
-                    if best_len is None or len(text) < best_len:
-                        best, best_len = el, len(text)
+                    el = candidates.nth(i)
+                    if el.is_visible():
+                        el.click(timeout=1_500)
+                        page.wait_for_timeout(700)
+                        clicked = True
+                        break
                 except PlaywrightTimeoutError:
                     continue
-        if best is None:
-            break
-        try:
-            best.click(timeout=1_500)
-            page.wait_for_timeout(800)
-        except PlaywrightTimeoutError:
+        if not clicked:
             break
 
 
@@ -190,6 +170,30 @@ def reopen_group_panel(page) -> None:
     expand_full_member_list(page)
 
 
+def chat_subtitle_titles(page) -> str:
+    """Devuelve los atributos title/aria-label del subtítulo del encabezado
+    del chat. Ahí vive el tooltip que lista a TODOS los miembros del grupo:
+    los guardados con su nombre y los no guardados con su número (o su @)."""
+    parts: list[str] = []
+    subtitle = page.locator('[data-testid="chat-subtitle"]')
+    try:
+        title = subtitle.first.get_attribute("title", timeout=2_000)
+        if title:
+            parts.append(title)
+    except Exception:
+        pass
+    try:
+        parts.extend(
+            subtitle.locator("*").evaluate_all(
+                "els => els.flatMap(e => [e.getAttribute('title') || '', "
+                "e.getAttribute('aria-label') || ''])"
+            )
+        )
+    except Exception:
+        pass
+    return "\n".join(parts)
+
+
 def active_group_handles(page) -> set[str]:
     """Extrae los @ de los miembros del grupo abierto.
 
@@ -205,16 +209,7 @@ def active_group_handles(page) -> set[str]:
     except PlaywrightTimeoutError:
         pass
 
-    subtitle = page.locator(
-        '[data-testid="chat-subtitle"] [data-testid="selectable-text"], '
-        '[data-testid="chat-subtitle"]'
-    ).first
-    try:
-        title = subtitle.get_attribute("title", timeout=3_000)
-        if title:
-            found.update(handles(title))
-    except Exception:
-        pass
+    found.update(handles(chat_subtitle_titles(page)))
 
     try:
         text = page.evaluate(
