@@ -1,0 +1,34 @@
+== A) Filas de chat (cell-frame-container) ==
+total: 65
+  fila[0]: 6 mensajes no leídos | Lima | ES HOY | Taller Gratuito Presencial De la Sanación a la abundancia - 05 Agosto ORG | 3:52 p. m. | Te añadió un número desconocido.
+  fila[1]: Renzo Investamype | 3:42 p. m. | https://github.com/moment27Q/whatsapp.git
+  fila[2]: Lotifyx | 3:10 p. m. | hola
+  fila[3]: Frank | 3:02 p. m. | aya el concurso
+  fila[4]: SS | Sergio S | 3:02 p. m. | Sticker
+  fila[5]: 93 mensajes no leídos | Voluntariado AKP  | 2:13 p. m. | ~Pam | :  | Se eliminó este mensaje. | 93
+  fila[6]: 15 mensajes no leídos | Movistar Perú Comunicaciones | 12:12 p. m. | ¡Hola *BEL*! Te saludamos de Movistar.   *HOY vence tu recibo* por S/42.90 correspondiente 
+  fila[7]: Mama | 9:46 a. m. | después pagas
+  fila[8]: 4 mensajes no leídos | +51 990 812 746 | 12:31 a. m. | Cuídate un abrazo | 4
+  fila[9]: ️Confesiones Tecsup I | 9:56 a. m. | 68 mensajes no leídos | CT - Tecnología Digital  | 68 | Se produjo un cambio en los miembros del grupo. Haz clic para verlo
+  fila[10]: J | Joaquin | Ayer | Sticker
+  fila[11]: Licores | Ayer | Renzo Investamype | :  | Foto
+  fila[12]: +51 997 733 037 | Ayer | Hola Rodrigo , buenas tardes disculpa ahorita me encuentro en la calle  , podría ser en la noche partir de las 7 porfavor o quizás el d
+  fila[13]: Jheremy Strong | Ayer | Nuestra idea
+  fila[14]: Lima Nights | lunes | Viernes de Hana | @takutx |  se unió desde la comunidad.
+
+== A2) Testids dentro de las primeras 3 filas ==
+  fila[0] testids: cell-frame-title, cell-frame-primary-detail, cell-frame-secondary, mute-notifications-refreshed, icon-unread-count
+  fila[1] testids: chatlist-status-ring, cell-frame-title, cell-frame-primary-detail, cell-frame-secondary, last-msg-status
+  fila[2] testids: cell-frame-title, cell-frame-primary-detail, cell-frame-secondary, last-msg-status
+
+== B) Abrir la primera fila y leer ==
+click fila[0] OK
+chat title: 'Lima | ES HOY | Taller Gratuito Presencial De la Sanación a la abundancia - 05 Agosto ORG'
+group-chat-profile-picture: 6
+subtitle visible: 'haz clic aquí para ver la información del grupo'
+tooltip chat_subtitle_titles (primeros 600):
+'haz clic aquí para ver la información del grupo\n'
+números del tooltip: []
+
+== C) Info del grupo (respaldo del drawer) ==
+drawer ERROR: No encontré la cabecera de un chat abierto. Espera a que WhatsApp Web termine de cargar y abre el grupo de nuevo.

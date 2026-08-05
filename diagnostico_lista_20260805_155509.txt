@@ -1,0 +1,13 @@
+== A) Estructura de la lista de chats ==
+listitem (body): 0
+listitem en chat-list: 0
+listitem en drawer-left: 0
+cell-frame-container (body): 66
+default-group-refreshed (body): 0
+default-contact-refreshed (body): 1
+chat-list testid: 1
+drawer-left testid: 1
+filas usadas: 0
+
+== B) Primer grupo (por default-group-refreshed) ==
+iconos de grupo: 0
