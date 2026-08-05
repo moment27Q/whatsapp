@@ -1,0 +1,35 @@
+2026/08/05-11:17:41.842 1ebe4 Reusing MANIFEST /Users/matias/Desktop/WhatsappExtractor/whatsapp_session/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/08/05-11:17:41.843 1ebe4 Recovering log #678
+2026/08/05-11:17:41.851 1ebe4 Reusing old log /Users/matias/Desktop/WhatsappExtractor/whatsapp_session/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/000678.log 
+2026/08/05-11:17:47.875 1ebe4 Level-0 table #700: started
+2026/08/05-11:17:47.887 1ebe4 Level-0 table #700: 1120622 bytes OK
+2026/08/05-11:17:47.889 1ebe4 Delete type=0 #678
+2026/08/05-11:17:48.222 1ebe3 Compacting 1@0 + 0@1 files
+2026/08/05-11:17:48.235 1ebe3 Generated table #701@0: 25588 keys, 612841 bytes
+2026/08/05-11:17:48.235 1ebe3 Compacted 1@0 + 0@1 files => 612841 bytes
+2026/08/05-11:17:48.236 1ebe3 compacted to: files[ 0 1 10 0 0 0 0 ]
+2026/08/05-11:17:48.236 1ebe3 Delete type=2 #700
+2026/08/05-11:17:49.057 1ebe4 Compacting 1@1 + 10@2 files
+2026/08/05-11:17:49.088 1ebe4 Generated table #702@1: 49413 keys, 2240703 bytes
+2026/08/05-11:17:49.124 1ebe4 Generated table #703@1: 59242 keys, 2221970 bytes
+2026/08/05-11:17:49.145 1ebe4 Generated table #704@1: 32305 keys, 2194085 bytes
+2026/08/05-11:17:49.158 1ebe4 Generated table #705@1: 2136 keys, 2152856 bytes
+2026/08/05-11:17:49.168 1ebe4 Generated table #706@1: 2040 keys, 2156743 bytes
+2026/08/05-11:17:49.189 1ebe4 Generated table #707@1: 15267 keys, 2198326 bytes
+2026/08/05-11:17:49.222 1ebe4 Generated table #708@1: 29978 keys, 2228928 bytes
+2026/08/05-11:17:49.237 1ebe4 Generated table #709@1: 11591 keys, 2159397 bytes
+2026/08/05-11:17:49.266 1ebe4 Generated table #710@1: 104628 keys, 2256148 bytes
+2026/08/05-11:17:49.284 1ebe4 Generated table #711@1: 52588 keys, 1486965 bytes
+2026/08/05-11:17:49.284 1ebe4 Compacted 1@1 + 10@2 files => 21296121 bytes
+2026/08/05-11:17:49.285 1ebe4 compacted to: files[ 0 0 10 0 0 0 0 ]
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #689
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #688
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #701
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #692
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #693
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #691
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #690
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #694
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #695
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #697
+2026/08/05-11:17:49.286 1ebe4 Delete type=2 #696
