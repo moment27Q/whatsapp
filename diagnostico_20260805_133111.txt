@@ -1,0 +1,329 @@
+== A) Antes: buscando el enlace 'Ver todos' ==
+heading: Info. del grupo
+candidatos 'Ver todos': [
+ {
+  "tag": "div",
+  "testid": null,
+  "role": "button",
+  "cls": "x1n2onr6 x2lah0s x1280gxy x1ubxc9n xbmkbis xnnlda6 xh8yej3 x9f619 xe2zdcy x78zum",
+  "visible": true,
+  "text": "Ver todos (34 más)",
+  "len": 18,
+  "anc": [
+   "div:testid=-:role=-:cls=",
+   "div:testid=group-info-participants-section:role=-:cls=x13mwh8y x1q3qbx4 x1wg5k15 x3psx0u x1280",
+   "section:testid=group-info-drawer-body:role=-:cls=x2lah0s x1c4vz4f xdl72j9 x1fcywrv"
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": null,
+  "role": null,
+  "cls": "x9f619 x78zum5 x1iyjqo2 xs83m0k xdl72j9 x6s0dn4 x5yr21d x5zjp28 x1plvlek xryxfnj",
+  "visible": true,
+  "text": "Ver todos (34 más)",
+  "len": 18,
+  "anc": [
+   "div:testid=-:role=button:cls=x1n2onr6 x2lah0s x1280gxy x1ubxc9n xbmkb",
+   "div:testid=-:role=-:cls=",
+   "div:testid=group-info-participants-section:role=-:cls=x13mwh8y x1q3qbx4 x1wg5k15 x3psx0u x1280"
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": null,
+  "role": null,
+  "cls": "x1rdy4ex x6ikm8r x10wlt62 xlyipyv xuxw1ft",
+  "visible": true,
+  "text": "Ver todos (34 más)",
+  "len": 18,
+  "anc": [
+   "div:testid=-:role=-:cls=x9f619 x78zum5 x1iyjqo2 xs83m0k xdl72j9 ",
+   "div:testid=-:role=button:cls=x1n2onr6 x2lah0s x1280gxy x1ubxc9n xbmkb",
+   "div:testid=-:role=-:cls="
+  ]
+ },
+ {
+  "tag": "span",
+  "testid": null,
+  "role": null,
+  "cls": "",
+  "visible": true,
+  "text": "Ver todos (34 más)",
+  "len": 18,
+  "anc": [
+   "div:testid=-:role=-:cls=x1rdy4ex x6ikm8r x10wlt62 xlyipyv xuxw1f",
+   "div:testid=-:role=-:cls=x9f619 x78zum5 x1iyjqo2 xs83m0k xdl72j9 ",
+   "div:testid=-:role=button:cls=x1n2onr6 x2lah0s x1280gxy x1ubxc9n xbmkb"
+  ]
+ },
+ {
+  "tag": "span",
+  "testid": null,
+  "role": null,
+  "cls": "x140p0ai x1gufx9m x1s928wv xhkezso x1gmr53x x1cpjm7i x1fgarty x1943h6x x193iq5w ",
+  "visible": true,
+  "text": "Ver todos (34 más)",
+  "len": 18,
+  "anc": [
+   "span:testid=-:role=-:cls=",
+   "div:testid=-:role=-:cls=x1rdy4ex x6ikm8r x10wlt62 xlyipyv xuxw1f",
+   "div:testid=-:role=-:cls=x9f619 x78zum5 x1iyjqo2 xs83m0k xdl72j9 "
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": null,
+  "role": null,
+  "cls": "x1c4vz4f xs83m0k xdl72j9 x1g77sc7 xeuugli x2lwn1j xozqiw3 xqcrz7y x12fk4p8 x1v5y",
+  "visible": true,
+  "text": "Ver todos (34 más)",
+  "len": 18,
+  "anc": [
+   "span:testid=-:role=-:cls=x140p0ai x1gufx9m x1s928wv xhkezso x1gmr",
+   "span:testid=-:role=-:cls=",
+   "div:testid=-:role=-:cls=x1rdy4ex x6ikm8r x10wlt62 xlyipyv xuxw1f"
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": "group-info-participants-section",
+  "role": null,
+  "cls": "x13mwh8y x1q3qbx4 x1wg5k15 x3psx0u x1280gxy xat24cr xexx8yu xyri2b x18d9i69 x1c1",
+  "visible": true,
+  "text": "MTú+51 971 471 039Fernando MasAdmin. del grupoJheremy StrongAdmin. del grupooughNo puedo hablar, solo WhatsAppJwds-ic-di",
+  "len": 356,
+  "anc": [
+   "section:testid=group-info-drawer-body:role=-:cls=x2lah0s x1c4vz4f xdl72j9 x1fcywrv",
+   "div:testid=-:role=-:cls=x1n2onr6 xupqr0c x78zum5 x1r8uery x1iyjq",
+   "div:testid=chat-info-drawer:role=-:cls=x78zum5 xdt5ytf x5yr21d x1o0tod x6ikm8r "
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": null,
+  "role": null,
+  "cls": "",
+  "visible": true,
+  "text": "MTú+51 971 471 039Fernando MasAdmin. del grupoJheremy StrongAdmin. del grupooughNo puedo hablar, solo WhatsAppJwds-ic-di",
+  "len": 356,
+  "anc": [
+   "div:testid=group-info-participants-section:role=-:cls=x13mwh8y x1q3qbx4 x1wg5k15 x3psx0u x1280",
+   "section:testid=group-info-drawer-body:role=-:cls=x2lah0s x1c4vz4f xdl72j9 x1fcywrv",
+   "div:testid=-:role=-:cls=x1n2onr6 xupqr0c x78zum5 x1r8uery x1iyjq"
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": null,
+  "role": null,
+  "cls": "x1n2onr6 xupqr0c x78zum5 x1r8uery x1iyjqo2 xdt5ytf x6ikm8r x1odjw0f x1hc1fzr",
+  "visible": true,
+  "text": "ic-add-a-photoSalchiequipo Alfa Buena Maravilla Onda Dinamita Escuadrón Lobo v4 La venganza de Trusklovskypencil-refresh",
+  "len": 1167,
+  "anc": [
+   "div:testid=chat-info-drawer:role=-:cls=x78zum5 xdt5ytf x5yr21d x1o0tod x6ikm8r ",
+   "div:testid=-:role=complementary:cls=",
+   "div:testid=-:role=-:cls=x5yr21d xh8yej3"
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": "drawer-right",
+  "role": null,
+  "cls": "x9f619 x6ikm8r x10wlt62 x17dzmu4 x1i1dayz x2ipvbc xjdofhw x2ydcri x1873f8k x1ppz",
+  "visible": true,
+  "text": "ic-closeInfo. del grupoic-add-a-photoSalchiequipo Alfa Buena Maravilla Onda Dinamita Escuadrón Lobo v4 La venganza de Tr",
+  "len": 1190,
+  "anc": [
+   "div:testid=-:role=-:cls=three app-animating x1n2onr6 x13vifvy x1",
+   "div:testid=wa-web-main-screen:role=-:cls=x78zum5 xdt5ytf x5yr21d",
+   "div:testid=-:role=-:cls=app-wrapper-web os-mac x1n2onr6 xupqr0c "
+  ]
+ },
+ {
+  "tag": "span",
+  "testid": null,
+  "role": null,
+  "cls": "x10l6tqk x13vifvy xtijo5x x1ey2m1c x1o0tod x1280gxy",
+  "visible": true,
+  "text": "ic-closeInfo. del grupoic-add-a-photoSalchiequipo Alfa Buena Maravilla Onda Dinamita Escuadrón Lobo v4 La venganza de Tr",
+  "len": 1190,
+  "anc": [
+   "div:testid=drawer-right:role=-:cls=x9f619 x6ikm8r x10wlt62 x17dzmu4 x1i1day",
+   "div:testid=-:role=-:cls=three app-animating x1n2onr6 x13vifvy x1",
+   "div:testid=wa-web-main-screen:role=-:cls=x78zum5 xdt5ytf x5yr21d"
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": null,
+  "role": null,
+  "cls": "x10l6tqk x13vifvy xtijo5x x1ey2m1c x1o0tod",
+  "visible": true,
+  "text": "ic-closeInfo. del grupoic-add-a-photoSalchiequipo Alfa Buena Maravilla Onda Dinamita Escuadrón Lobo v4 La venganza de Tr",
+  "len": 1190,
+  "anc": [
+   "span:testid=-:role=-:cls=x10l6tqk x13vifvy xtijo5x x1ey2m1c x1o0t",
+   "div:testid=drawer-right:role=-:cls=x9f619 x6ikm8r x10wlt62 x17dzmu4 x1i1day",
+   "div:testid=-:role=-:cls=three app-animating x1n2onr6 x13vifvy x1"
+  ]
+ },
+ {
+  "tag": "span",
+  "testid": null,
+  "role": null,
+  "cls": "x5yr21d x1o0tod x6ikm8r x10wlt62 x10l6tqk x13vifvy xh8yej3",
+  "visible": true,
+  "text": "ic-closeInfo. del grupoic-add-a-photoSalchiequipo Alfa Buena Maravilla Onda Dinamita Escuadrón Lobo v4 La venganza de Tr",
+  "len": 1190,
+  "anc": [
+   "div:testid=-:role=-:cls=x10l6tqk x13vifvy xtijo5x x1ey2m1c x1o0t",
+   "span:testid=-:role=-:cls=x10l6tqk x13vifvy xtijo5x x1ey2m1c x1o0t",
+   "div:testid=drawer-right:role=-:cls=x9f619 x6ikm8r x10wlt62 x17dzmu4 x1i1day"
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": null,
+  "role": null,
+  "cls": "x5yr21d xh8yej3",
+  "visible": true,
+  "text": "ic-closeInfo. del grupoic-add-a-photoSalchiequipo Alfa Buena Maravilla Onda Dinamita Escuadrón Lobo v4 La venganza de Tr",
+  "len": 1190,
+  "anc": [
+   "span:testid=-:role=-:cls=x5yr21d x1o0tod x6ikm8r x10wlt62 x10l6tq",
+   "div:testid=-:role=-:cls=x10l6tqk x13vifvy xtijo5x x1ey2m1c x1o0t",
+   "span:testid=-:role=-:cls=x10l6tqk x13vifvy xtijo5x x1ey2m1c x1o0t"
+  ]
+ },
+ {
+  "tag": "div",
+  "testid": null,
+  "role": "complementary",
+  "cls": "",
+  "visible": true,
+  "text": "ic-closeInfo. del grupoic-add-a-photoSalchiequipo Alfa Buena Maravilla Onda Dinamita Escuadrón Lobo v4 La venganza de Tr",
+  "len": 1190,
+  "anc": [
+   "div:testid=-:role=-:cls=x5yr21d xh8yej3",
+   "span:testid=-:role=-:cls=x5yr21d x1o0tod x6ikm8r x10wlt62 x10l6tq",
+   "div:testid=-:role=-:cls=x10l6tqk x13vifvy xtijo5x x1ey2m1c x1o0t"
+  ]
+ }
+]
+
+== B) Intentando pulsar 'Ver todos' ==
+
+== C) Después: estructura del panel/popup que quedó ==
+heading: Info. del grupo
+testids drawer-right: chat-info-drawer, group-info-header, group-info-drawer-body, group-pic-picker, group-info-drawer-subject-input-read-only selectable-text, pencil-refreshed, group-info-top-card-subtitle, group-info-drawer-description-container, group-info-drawer-description-title-input-read-only selectable-text, block-media-links-docs, media-gallery, media-canvas, media-url-provider, media-canvas-img, block-starred-messages, star-refreshed, container_with_separator, container, contact-info-dm-setting-row, chat-dm-settings-item-value, group-info-ls-setting-row, group-info-participants-section, list-item-0, cell-frame-container, cell-frame-title, cell-frame-secondary, selectable-text, list-item-1, cell-frame-primary-detail, group-admin-marker, list-item-2, list-item-3, list-item-4, list-item-5, list-item-6, list-item-7, list-item-8, list-item-9, li-member-updates, li-favorite, li-clear-chat, li-delete-group, li-report-spam
+testids globales: confirm-popup, popup-contents, contacts-modal, drawer-title-body, list-item-0, section-header, list-item-1, cell-frame-container, cell-frame-title, cell-frame-primary-detail, list-item-2, cell-frame-secondary, selectable-text, list-item-3, list-item-4, list-item-5, list-item-6, list-item-7, list-item-8, list-item-9, list-item-10, group-admin-marker, list-item-11, list-item-12, list-item-13, list-item-14, list-item-15, list-item-16, list-item-17, wa-web-main-screen, chatlist-header, navbar-primary-section, navbar-footer-section, settings-refreshed, navbar-item-profile-photo, default-contact-refreshed, drawer-fullscreen, drawer-left, archived-chatlist, last-msg-status, chat-msg-symbol, default-group-refreshed, subtype-leave, subtype-modify, drawer-middle, wa-wordmark, new-chat-outline, chat-list-search-container, filter-button, chat-butterbar, chatlist-panel-archived-button, chat-list, subtype-add, mute-notifications-refreshed, icon-unread-count, chatlist-status-ring, subtype-initial_pHash_mismatch, icon-mentions, subgroup-identity, cell-frame-label, message-yourself-row, you-label, subtype-linked_group_join, list-item-18, list-item-19, list-item-20, list-item-21, list-item-22, list-item-23, list-item-24, list-item-25, list-item-26, list-item-27, list-item-28, subtype-invite, list-item-29, list-item-30, list-item-31, list-item-32, list-item-33, list-item-34, list-item-35, list-item-36, list-item-37, list-item-38, list-item-39, list-item-40, list-item-41, list-item-42, list-item-43, list-item-44, list-item-45, list-item-46, list-item-47, list-item-48, list-item-49, list-item-50, list-item-51, list-item-52, list-item-53, list-item-54, list-item-55, list-item-56, list-item-57, list-item-58, list-item-59, list-item-60, list-item-61, list-item-62, list-item-63, list-item-64, list-item-65, chatlist-e2e-message, lock-outline, chatlist-e2e-message-link, wa-square-icon, conversation-panel-wrapper, conversation-background-default_chat_wallpaper, conversation-header, conversation-info-header, conversation-info-header-chat-title, chat-subtitle, conversation-panel-body, conversation-panel-messages, group-chat-profile-picture, conv-msg-AC39735E42EF1BB033CC049F4FA59229, msg-container, tail-in, author, sticker-container, msg-meta, addon-bubble-container, conv-msg-ACE7925EC72C5158DC44C4B1D13B5A14, conv-msg-3EB0368A3CB960CE83D870, profile-first-initial, profile-second-initial, conv-msg-AC8262A3353B3D2B1FDEDAAB352797F4, conv-msg-AC5D39C15A10C1F0A201F1ADD55DF8AC, conv-msg-ACF291797FFF8D79E12DC55042D69A2A, conv-msg-AC6065602FEE3DB91FEC52FE94B3F3C1, compose-box, plus-rounded, conversation-compose-box-input, mic-outlined, drawer-right, chat-info-drawer, group-info-header, group-info-drawer-body, group-pic-picker, group-info-drawer-subject-input-read-only selectable-text, pencil-refreshed, group-info-top-card-subtitle, group-info-drawer-description-container, group-info-drawer-description-title-input-read-only selectable-text, block-media-links-docs, media-gallery, media-canvas, media-url-provider, media-canvas-img, block-starred-messages, star-refreshed, container_with_separator, container, contact-info-dm-setting-row, chat-dm-settings-item-value, group-info-ls-setting-row, group-info-participants-section, li-member-updates, li-favorite, li-clear-chat, li-delete-group, li-report-spam
+dialogs/presentations: 2
+listitems totales: 36
+cell-frame-container totales: 92
+texto panel (primeros 2500):
+Info. del grupo
+Salchiequipo Alfa Buena Maravilla Onda Dinamita Escuadrón Lobo v4 La venganza de Trusklovsky
+Grupo · 44 miembros
+Añadir
+Buscar
+How when eres un amigo de Failo: Oh soy un salchichón xdxdxd But te empiezo a hablar huevadas: chosi…Leer más
+Archivos, enlaces y documentos
+1.407
+Mensajes destacados
+Los chats archivados están silenciados
+Cifrado
+Los mensajes están cifrados de extremo a extremo. Haz clic para obtener más información.
+Mensajes temporales
+Desactivados
+Privacidad avanzada del chat
+Desactivado
+44 miembros
+M
+Tú
++51 971 471 039
+Fernando Mas
+Admin. del grupo
+Jheremy Strong
+Admin. del grupo
+ough
+No puedo hablar, solo WhatsApp
+J
+Joaquin
+Admin. del grupo
+A
+~Arnold Alva
+Admin. del grupo
++51 927 735 644
+@Lira_67
+Admin. del grupo
+Voy matar Arnold
+Abeliño
+A
+Alex Emo
+Can we create something beautiful and destroy it?
+#betín
+Bryan
+Ver todos (34 más)
+Ver cambios en los miembros
+Añadir a Favoritos
+Vaciar chat
+Salir del grupo
+Reportar grupo
+
+== D) Contenedor scrollable (todo el body) ==
+mejor scrollable: {"i": 933, "overflow": 32673, "h": 33159, "c": 486, "top": 0, "testid": "", "role": "", "cls": "x1n2onr6 x1vjfegm x78zum5 xdt5ytf x1iyjqo2 x1odjw0f x1280gxy"}
+filas en ese contenedor: 66
+  fila[0]: 'Archivados'
+  fila[1]: 'Lima | ES HOY | Taller Gratuito Presencial De la Sanación a la abundancia - 05 Agosto ORG\n1:26 p. m.\n~Escuela Javier herencia\n añadió a \n+51 940 555 474\n.'
+  fila[2]: 'SS\nSergio S\n1:04 p. m.\noe pero metete de practicante en tu empresa y te pagas el mismo sueldo'
+  fila[3]: '15 mensajes no leídos\nMovistar Perú Comunicaciones\n12:12 p. m.\n¡Hola *BEL*! Te saludamos de Movistar.   *HOY vence tu recibo* por S/42.90 correspondiente a tu servicio MOVIL 971471039.  *¡Aún estás a tiempo de pagar!* Evita el cobro por reconexión de S/4.58. Realiza tu pago de forma fácil y segura aquí  https://botm.cc/l/20ID06TA o desde nuestros canales digitales. \xa0 *Importante*: A partir del próximo mes, *la nueva fecha de vencimiento de tu recibo será el día 1 de cada mes*. Tenla en cuenta para tus próximos pagos. \xa0 _* Si ya pagaste*, omite el mensaje._ No te olvides de guardarme en tus contactos para futuras comunicaciones \n15'
+  fila[4]: 'Frank\n12:00 p. m.\nya debe estar funcionando'
+  fila[5]: 'Renzo Investamype\n11:40 a. m.\nFoto'
+  fila[6]: 'Mama\n9:46 a. m.\ndespués pagas'
+  fila[7]: 'Lotifyx\n9:25 a. m.\nholllaaa'
+  fila[8]: '4 mensajes no leídos\n+51 990 812 746\n12:31 a. m.\nCuídate un abrazo\n4'
+  fila[9]: '92 mensajes no leídos\nVoluntariado AKP \n9:56 a. m.\nSe produjo un cambio en los miembros del grupo. Haz clic para verlo.\n92'
+  fila[10]: '️Confesiones Tecsup I\n9:56 a. m.\n68 mensajes no leídos\nCT - Tecnología Digital \n68\nSe produjo un cambio en los miembros del grupo. Haz clic para verlo.'
+  fila[11]: 'J\nJoaquin\nAyer\nSticker'
+  fila[12]: 'Licores\nAyer\nRenzo Investamype\n:\xa0\nFoto'
+  fila[13]: '+51 997 733 037\nAyer\nHola Rodrigo , buenas tardes disculpa ahorita me encuentro en la calle\xa0\xa0, podría ser en la noche partir de las 7 porfavor o quizás el día de mañana'
+  fila[14]: 'Jheremy Strong\nAyer\nNuestra idea'
+
+== E) @ encontrados en TODO el DOM ==
+[
+ "@Anderson",
+ "@Jeff_BA",
+ "@Laizonsorlo.",
+ "@Lira_67",
+ "@Submy",
+ "@Submy.",
+ "@alfredontdev",
+ "@chanok_18",
+ "@eddu_moreno_24.",
+ "@elsixxer",
+ "@hazziel_cold",
+ "@itsmeazucena",
+ "@luci_aarianaa.",
+ "@mr.marcos.ramos",
+ "@rafaelchuco",
+ "@supereagle22",
+ "@supereagle22.",
+ "@takutx",
+ "[ Imagen de @Lira_67]",
+ "[@Lira_67]",
+ "[@Submy]",
+ "[@supereagle22]",
+ "[Abeliño, Alex, #betín, Bryan, Carlos, Chris, Fernando, Frank, Gianmarco, Jerrado, Jheremy, Jhnn, Joaquin, Kevin, Marlon, Miguell, Oporto, papoioh, Sergio, Tejo, Vasquechito, ልꪶᦔꪗ, +51 901 751 249, +51 950 512 597, @Jeff_BA, @alfredontdev, +51 927 735 644, +51 922 086 745, +51 997 406 726, +51 962 278 766, +51 903 014 082, +51 994 058 442, @mr.marcos.ramos, +51 942 074 845, +51 949 510 535, @rafaelchuco, @Lira_67, +51 961 323 245, @hazziel_cold, @elsixxer, +51 960 310 733, +51 965 462 854, @chanok_18, Tú]",
+ "[‪+51 962 289 090 estableció el nombre de usuario @Submy.‬]",
+ "[‪+51 996 937 150 estableció el nombre de usuario @supereagle22.‬]",
+ "[‪@Anderson hdprra‬]",
+ "[‪Ariana Sc estableció el nombre de usuario @luci_aarianaa.‬]",
+ "[‪Edu Moreno estableció el nombre de usuario @eddu_moreno_24.‬]",
+ "[‪Kevin estableció el nombre de usuario @Laizonsorlo.‬]"
+]
+
+== F) Estado de drawer-right y cierre ==
+es perfil (marcadores): False
+botones atrás visibles: 0

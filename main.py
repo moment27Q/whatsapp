@@ -1,9 +1,3 @@
-"""Exporta a CSV los números no guardados visibles en WhatsApp Web.
-
-El script usa la sesión local de WhatsApp Web. No envía la agenda ni los
-mensajes a ningún servidor: el CSV se crea junto a este archivo.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -19,7 +13,6 @@ BASE_DIR = Path(__file__).resolve().parent
 USER_DATA_DIR = BASE_DIR / "whatsapp_session"
 OUTPUT_FILE = BASE_DIR / f"contactos_no_guardados_{datetime.now():%Y%m%d_%H%M%S}.csv"
 
-# Un teléfono puede aparecer como +51 999 999 999, 51999999999, etc.
 PHONE_PATTERN = re.compile(r"(?<!\d)(?:\+\s*)?\d[\d\s().-]{5,}\d(?!\d)")
 
 
@@ -97,14 +90,12 @@ def scan_group_panels(page: Page) -> set[str]:
                 header.click(timeout=1_500)
                 page.wait_for_timeout(300)
 
-                # Un panel de grupo contiene normalmente el texto “Group info”.
                 panel_text = page.locator("body").inner_text(timeout=1_500)
                 if "Group info" in panel_text or "Información del grupo" in panel_text:
                     numbers.update(visible_contact_data(page))
                 page.keyboard.press("Escape")
                 page.wait_for_timeout(150)
             except PlaywrightTimeoutError:
-                # Una fila puede desaparecer al cargarse nuevos chats; se omite.
                 continue
 
         before = page.evaluate(
@@ -138,7 +129,6 @@ def scan_open_group(page: Page) -> set[str]:
         raise RuntimeError("No se abrió la información del grupo. Inténtalo de nuevo con el grupo abierto.")
 
     numbers: set[str] = set()
-    # Selecciona el contenedor desplazable más largo dentro del panel de grupo.
     child_index = drawer.locator("*").evaluate_all(
         """els => {
             let best = 0, bestOverflow = 0;
@@ -151,7 +141,6 @@ def scan_open_group(page: Page) -> set[str]:
     )
     participant_list = drawer.locator("*").nth(child_index)
     for _ in range(80):
-        # En el panel, los contactos no guardados se muestran como número.
         numbers.update(phone_numbers(drawer.inner_text()))
         numbers.update(visible_contact_data(page))
         before, after = participant_list.evaluate(
@@ -197,7 +186,6 @@ def main() -> None:
             if group_name:
                 numbers = scan_open_group(page)
             else:
-                # Los números de chats directos no guardados aparecen en sus etiquetas.
                 numbers = visible_contact_data(page)
                 scroll_chat_list_to_end(page)
                 numbers.update(visible_contact_data(page))

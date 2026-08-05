@@ -1,9 +1,3 @@
-"""Exporta los identificadores @ visibles de los miembros del grupo abierto.
-
-Abre primero el grupo en WhatsApp Web. El resultado se guarda en un CSV que
-puede abrirse directamente con Excel.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -17,27 +11,165 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_pla
 BASE_DIR = Path(__file__).resolve().parent
 USER_DATA_DIR = BASE_DIR / "whatsapp_session"
 OUTPUT_FILE = BASE_DIR / f"arrobas_grupo_{datetime.now():%Y%m%d_%H%M%S}.csv"
-# Acepta letras, dígitos, punto, guion y guion bajo después de @.
 HANDLE_PATTERN = re.compile(r"(?<![\w@])@([\w.-]{3,64})(?![\w.-])", re.UNICODE)
+
+MAX_SCROLL_ITERATIONS = 1000
+STAGNANT_ROUNDS_TO_STOP = 3
+PROFILE_MARKERS = ("perfil", "profile", "contacto", "contact")
 
 
 def handles(text: str) -> set[str]:
     return {f"@{match}" for match in HANDLE_PATTERN.findall(text or "")}
 
 
-def active_group_handles(page) -> set[str]:
-    """Abre cada ficha de participante para leer el @ que muestra WhatsApp."""
+def drawer_heading_text(page) -> str:
+    """Lee el título del panel derecho (ej. 'Datos del grupo' vs 'Información del perfil')."""
     try:
-        page.locator('[data-testid="conversation-header"]').click(timeout=3_000)
-    except PlaywrightTimeoutError as error:
-        raise RuntimeError("Abre primero el grupo del que quieres extraer los @.") from error
-    page.wait_for_timeout(500)
+        header = page.locator(
+            '[data-testid="drawer-right"] header, '
+            '[data-testid="drawer-right"] h1, '
+            '[data-testid="drawer-right"] [role="heading"]'
+        ).first
+        return (header.inner_text(timeout=1_000) or "").strip()
+    except PlaywrightTimeoutError:
+        return ""
 
+
+def is_showing_contact_profile(page) -> bool:
+    text = drawer_heading_text(page).lower()
+    return any(marker in text for marker in PROFILE_MARKERS)
+
+
+def force_close_right_panel(page) -> None:
+    """Cierra a la fuerza cualquier panel abierto (grupo o perfil de contacto)."""
+    for _ in range(4):
+        if page.locator('[data-testid="drawer-right"]').count() == 0:
+            return
+        try:
+            page.keyboard.press("Escape")
+        except Exception:
+            pass
+        page.wait_for_timeout(300)
+
+
+def wait_for_whatsapp_ready(page, timeout: int = 120_000) -> None:
+    """Espera a que WhatsApp Web termine de cargar (o muestre el QR) antes de pedir ENTER."""
+    page.wait_for_selector(
+        '[data-testid="chat-list"], [data-testid="conversation-panel-wrapper"], '
+        '#main, [data-testid="qrcode"], [data-testid="wa-web-loading-screen"]',
+        state="attached",
+        timeout=timeout,
+    )
+    try:
+        page.wait_for_selector(
+            '[data-testid="wa-web-loading-screen"]', state="detached", timeout=timeout
+        )
+    except PlaywrightTimeoutError:
+        pass
+
+
+def conversation_header(page):
+    """Localiza la cabecera del chat abierto, con alternativas por si
+    WhatsApp cambia el data-testid."""
+    return page.locator(
+        '[data-testid="conversation-header"], '
+        '[data-testid="conversation-panel-wrapper"] header, '
+        '#main header'
+    ).first
+
+
+def open_group_info(page) -> None:
+    force_close_right_panel(page)
+
+    last_error: Exception | None = None
+    for _ in range(5):
+        # Esperar a que exista UNA conversación abierta y su cabecera sea
+        # visible. Si WhatsApp Web aún está recargando, esto aguanta.
+        try:
+            page.wait_for_selector(
+                '[data-testid="conversation-header"], '
+                '[data-testid="conversation-panel-wrapper"] header, '
+                '#main header',
+                state="visible",
+                timeout=15_000,
+            )
+        except (PlaywrightTimeoutError, AttributeError) as error:
+            last_error = error
+            force_close_right_panel(page)
+            page.wait_for_timeout(400)
+            continue
+
+        try:
+            header = conversation_header(page)
+            header.click(timeout=3_000)
+            page.wait_for_timeout(600)
+        except (PlaywrightTimeoutError, AttributeError) as error:
+            last_error = error
+            force_close_right_panel(page)
+            page.wait_for_timeout(400)
+            continue
+
+        # Si lo que se abrió es un perfil de contacto (arrastrado de una
+        # sesión anterior) en vez del grupo, se cierra y se reintenta.
+        if not is_showing_contact_profile(page):
+            return
+        force_close_right_panel(page)
+        page.wait_for_timeout(400)
+
+    raise RuntimeError(
+        "No encontré la cabecera de un chat abierto. "
+        "Espera a que WhatsApp Web termine de cargar y abre el grupo de nuevo."
+    ) from last_error
+
+
+def get_drawer(page):
     drawer = page.locator('[data-testid="drawer-right"]').last
     if drawer.count() == 0:
         raise RuntimeError("No se pudo abrir la información del grupo.")
+    return drawer
 
-    # Encuentra el área que WhatsApp permite desplazar dentro del panel lateral.
+
+FULL_LIST_PATTERN = re.compile(r"ver\s+(todos|los\s+\d+)|see\s+all|view\s+all", re.IGNORECASE)
+
+
+def expand_full_member_list(page) -> None:
+    """Abre la lista completa de miembros si el grupo es grande, pulsando el
+    enlace tipo 'Ver todos (34 más)' / 'See all'.
+
+    Se pulsa el elemento visible con el texto más corto (el propio enlace,
+    no su contenedor) y todo se busca dentro del panel drawer-right para no
+    hacer click en otra parte de la página."""
+    drawer_scope = page.locator('[data-testid="drawer-right"]')
+    for _ in range(5):
+        best = None
+        best_len = None
+        sources = [
+            drawer_scope.locator(
+                '[data-testid="cell-frame-container"], [role="listitem"]'
+            ).filter(has_text=FULL_LIST_PATTERN),
+            drawer_scope.get_by_text(FULL_LIST_PATTERN),
+        ]
+        for source in sources:
+            for i in range(source.count()):
+                try:
+                    el = source.nth(i)
+                    if not el.is_visible():
+                        continue
+                    text = el.inner_text(timeout=800)
+                    if best_len is None or len(text) < best_len:
+                        best, best_len = el, len(text)
+                except PlaywrightTimeoutError:
+                    continue
+        if best is None:
+            break
+        try:
+            best.click(timeout=1_500)
+            page.wait_for_timeout(800)
+        except PlaywrightTimeoutError:
+            break
+
+
+def get_scrollable_participant_list(page):
     scrollables = page.locator('[data-testid="drawer-right"], [data-testid="drawer-right"] *')
     scroll_index = scrollables.evaluate_all(
         """els => {
@@ -49,67 +181,58 @@ def active_group_handles(page) -> set[str]:
             return best;
         }"""
     )
-    participant_list = scrollables.nth(scroll_index)
+    return scrollables.nth(scroll_index)
 
+
+def reopen_group_panel(page) -> None:
+    """Reabre la información del grupo y, si hace falta, la lista completa."""
+    open_group_info(page)
+    expand_full_member_list(page)
+
+
+def active_group_handles(page) -> set[str]:
+    """Extrae los @ de los miembros del grupo abierto.
+
+    Fuente principal: el subtítulo del encabezado del chat (chat-subtitle)
+    tiene un atributo title con el tooltip que lista a TODOS los miembros con
+    sus @ — está siempre en el DOM, no hace falta abrir nada.
+    Fuente de apoyo: barrido de todo el DOM (texto visible + atributos
+    title/aria-label), donde también aparecen @ en mensajes del grupo."""
     found: set[str] = set()
-    visited: set[str] = set()
-    for _ in range(100):
-        # En diferentes versiones, cada participante es listitem o cell-frame.
-        rows = participant_list.locator('[role="listitem"], [data-testid="cell-frame-container"]')
-        if rows.count() == 0:
-            rows = drawer.locator('[role="listitem"], [data-testid="cell-frame-container"]')
 
-        for index in range(rows.count()):
-            row = rows.nth(index)
-            try:
-                label = (row.inner_text(timeout=800) or "").strip()
-                # Elementos como «Añadir participantes» no son perfiles.
-                if not label or label in visited or "Añadir participante" in label:
-                    continue
-                visited.add(label)
-                row.click(timeout=1_200)
-                page.wait_for_timeout(350)
+    try:
+        page.wait_for_selector('[data-testid="chat-subtitle"]', state="visible", timeout=5_000)
+    except PlaywrightTimeoutError:
+        pass
 
-                # La ficha de perfil reemplaza o abre otro panel a la derecha.
-                profile = page.locator('[data-testid="drawer-right"]').last
-                found.update(handles(profile.inner_text(timeout=1_200)))
-                labels = profile.locator('[title], [aria-label]').evaluate_all(
-                    """els => els.flatMap(e => [e.getAttribute('title') || '',
-                                                 e.getAttribute('aria-label') || ''])"""
-                )
-                found.update(handles("\n".join(labels)))
-                page.keyboard.press("Escape")
-                page.wait_for_timeout(220)
-            except PlaywrightTimeoutError:
-                # Se omiten filas que no son un participante o se recargan al bajar.
-                continue
+    subtitle = page.locator(
+        '[data-testid="chat-subtitle"] [data-testid="selectable-text"], '
+        '[data-testid="chat-subtitle"]'
+    ).first
+    try:
+        title = subtitle.get_attribute("title", timeout=3_000)
+        if title:
+            found.update(handles(title))
+    except Exception:
+        pass
 
-        # Recupera el panel del grupo y carga el siguiente bloque de participantes.
-        drawer = page.locator('[data-testid="drawer-right"]').last
-        scrollables = page.locator('[data-testid="drawer-right"], [data-testid="drawer-right"] *')
-        scroll_index = scrollables.evaluate_all(
-            """els => {
-                let best = 0, bestOverflow = -1;
-                els.forEach((el, index) => {
-                    const overflow = el.scrollHeight - el.clientHeight;
-                    if (overflow > bestOverflow) [best, bestOverflow] = [index, overflow];
-                });
-                return best;
+    try:
+        text = page.evaluate(
+            """() => {
+                const parts = [document.body.innerText || ''];
+                for (const el of document.querySelectorAll('[title], [aria-label]')) {
+                    const t = el.getAttribute('title');
+                    const a = el.getAttribute('aria-label');
+                    if (t) parts.push(t);
+                    if (a) parts.push(a);
+                }
+                return parts.join('\\n');
             }"""
         )
-        participant_list = scrollables.nth(scroll_index)
-        before, after = participant_list.evaluate(
-            """el => {
-                const before = el.scrollTop;
-                el.scrollTop += Math.max(350, el.clientHeight * .8);
-                return [before, el.scrollTop];
-            }"""
-        )
-        page.wait_for_timeout(250)
-        if after == before:
-            break
+        found.update(handles(text))
+    except Exception:
+        pass
 
-    page.keyboard.press("Escape")
     return found
 
 
@@ -125,10 +248,26 @@ def main() -> None:
     with sync_playwright() as p:
         context = p.chromium.launch_persistent_context(str(USER_DATA_DIR), headless=False)
         try:
-            page = context.pages[0] if context.pages else context.new_page()
+            page = next(
+                (pg for pg in context.pages if "whatsapp.com" in pg.url),
+                context.pages[0] if context.pages else None,
+            )
+            if page is None:
+                page = context.new_page()
+            page.bring_to_front()
             page.goto("https://web.whatsapp.com", wait_until="domcontentloaded")
-            input("Abre el grupo en WhatsApp Web y, cuando esté abierto, pulsa ENTER... ")
-            found = active_group_handles(page)
+            wait_for_whatsapp_ready(page)
+
+            print("Inicia sesión con el QR si WhatsApp lo pide.")
+            found: set[str] = set()
+            while True:
+                input("Abre el grupo en WhatsApp Web y, cuando esté abierto, pulsa ENTER... ")
+                try:
+                    found = active_group_handles(page)
+                    break
+                except RuntimeError as error:
+                    print(f"\n{error}")
+                    print("Espera a que WhatsApp Web cargue por completo y abre el grupo.")
             write_csv(found)
             print(f"\nListo: {len(found)} arrobas exportados.")
             print(f"Archivo: {OUTPUT_FILE}")
